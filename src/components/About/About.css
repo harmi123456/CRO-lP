@@ -1,5 +1,6 @@
 .about {
-  --about-bg: #fefaf6;
+  --badge-margin-inline: 0;
+  --about-bg: var(--color-bg);
   --about-ink: #1a1a1a;
   --about-muted: #55565a;
   --about-green: #578600;
@@ -38,18 +39,6 @@
   padding: var(--section-space) var(--page-gutter);
 }
 
-.about__badge {
-  width: fit-content;
-  margin: 0;
-  padding: 0.5em 1em;
-  border-radius: 999px;
-  background: var(--about-tint);
-  font-size: var(--badge-size);
-  font-weight: 700;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
 .about__title {
   margin: var(--heading-gap) 0 0;
   font-size: var(--section-title-size);
@@ -58,10 +47,6 @@
   line-height: var(--title-leading);
   text-wrap: balance;
   word-spacing: var(--title-word-gap);
-}
-
-.about__title em {
-  color: var(--about-green);
 }
 
 .about__intro {

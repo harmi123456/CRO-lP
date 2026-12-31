@@ -1,7 +1,7 @@
 import './CtaButton.css'
 
 // Renders a link by default, or a real button when a `type` is given.
-export default function CtaButton({ children = 'Get a Free Store Audit', className = '', type, ...props }) {
+export default function CtaButton({ children = 'Get a Free Audit', className = '', type, ...props }) {
   const Tag = type ? 'button' : 'a'
   const target = type ? { type } : { href: '#free-audit' }
 

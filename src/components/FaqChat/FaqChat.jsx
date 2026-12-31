@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import useInView from '../../hooks/useInView.js'
 import useMediaQuery from '../../hooks/useMediaQuery.js'
+import AccentText from '../shared/AccentText.jsx'
 import Conversation from './Conversation.jsx'
 import { conversations } from './conversations.js'
 import './FaqChat.css'
@@ -27,7 +28,7 @@ export default function FaqChat() {
           <header className="faq-chat__header">
             <p className="faq-chat__label">FAQ</p>
             <h2 className="faq-chat__title" id="faq-chat-title">
-              Good questions. <span>Clear answers.</span>
+              Good questions. <AccentText>Clear answers.</AccentText>
             </h2>
             <p className="faq-chat__intro">Choose a question to see our reply.</p>
           </header>

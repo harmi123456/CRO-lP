@@ -1,5 +1,5 @@
 .before-after {
-  --compare-bg: #fefaf6;
+  --compare-bg: var(--color-surface);
   --compare-ink: #1a1a1a;
   --compare-muted: #55565a;
   --compare-green: #578600;

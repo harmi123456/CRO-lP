@@ -66,7 +66,7 @@ export default function AuditForm() {
         <Field key={field.name} index={index} {...field} />
       ))}
       <CtaButton className="audit__submit" type="submit" aria-disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Request My Free Audit'}
+        {status === 'sending' ? 'Sending…' : 'Get a Free Audit'}
       </CtaButton>
       <p className={`audit__status audit__status--${status}`} role="status">
         {MESSAGES[status]}

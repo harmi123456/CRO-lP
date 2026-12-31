@@ -1,6 +1,6 @@
 .footer {
   padding: 0 var(--page-gutter) clamp(1.5rem, 2vw, 2.25rem);
-  background: #fff;
+  background: var(--color-bg);
   color: var(--color-muted);
   font-family: var(--font-base);
 }

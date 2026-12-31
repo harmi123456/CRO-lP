@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useInView from '../../hooks/useInView.js'
+import AccentText from '../shared/AccentText.jsx'
 import ComparisonSlider from './ComparisonSlider.jsx'
 import { comparisons, improvements } from './comparisons.js'
 import './BeforeAfter.css'
@@ -24,7 +25,7 @@ export default function BeforeAfter() {
         <header className="before-after__header">
           <div>
             <h2 className="before-after__title" id="before-after-title">
-              Before &amp; After
+              Before &amp; <AccentText>After</AccentText>
             </h2>
             <p className="before-after__intro">Drag the handle to see a store become easier to shop.</p>
           </div>

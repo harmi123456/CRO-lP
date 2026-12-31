@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useInView from '../../hooks/useInView.js'
+import AccentText from '../shared/AccentText.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import ProjectShowcase from './ProjectShowcase.jsx'
 import { projects } from './projects.js'
@@ -29,7 +30,7 @@ export default function Portfolio() {
         <header className="portfolio__header">
           <div className="portfolio__heading">
             <h2 className="portfolio__title" id="portfolio-title">
-              Our Portfolio
+              Our <AccentText>Portfolio</AccentText>
             </h2>
             <p className="portfolio__counter" aria-live="polite">
               — {number} / {formatNumber(projects.length)}

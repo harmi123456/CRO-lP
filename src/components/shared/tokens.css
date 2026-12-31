@@ -16,7 +16,9 @@
 }
 
 :root {
+  /* Section backgrounds alternate between these two, in page order. */
   --color-bg: #fefaf6;
+  --color-surface: #fff;
   --color-ink: #1a1a1a;
   --color-muted: #45464a;
   --color-green: #578600;

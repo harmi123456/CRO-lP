@@ -1,6 +1,6 @@
-/* Keeps the fixed bar off the hero logo. Desktop needs it only when the window is short. */
+/* Keeps the fixed bar off the hero content. Desktop needs it only when the window is short. */
 main {
-  padding-top: clamp(0px, (36vw + 12.5rem - 100svh) / 2, 4.5rem);
+  padding-top: clamp(0px, (36vw + 8rem - 100svh) / 2, 4.5rem);
 }
 
 @media (max-width: 1023px) {

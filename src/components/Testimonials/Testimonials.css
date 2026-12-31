@@ -5,7 +5,7 @@
 
   overflow: hidden;
   padding: var(--section-space) var(--page-gutter);
-  background: #fff;
+  background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-base);
 }

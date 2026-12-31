@@ -8,7 +8,7 @@
   --chat-tail: 0.375rem;
   --chat-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  background: #fefaf6;
+  background: var(--color-surface);
   color: var(--chat-ink);
   font-family: var(--font-base);
 }
@@ -50,10 +50,6 @@
   line-height: var(--title-leading);
   text-wrap: balance;
   word-spacing: var(--title-word-gap);
-}
-
-.faq-chat__title span {
-  color: var(--chat-green);
 }
 
 .faq-chat__intro {

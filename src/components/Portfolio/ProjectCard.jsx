@@ -1,7 +1,7 @@
 import StarIcon from './StarIcon.jsx'
 
 export default function ProjectCard({ project, number }) {
-  const { name, tags, description, stats, href } = project
+  const { name, tags, description, stats } = project
 
   return (
     <article className="project-card">
@@ -31,12 +31,6 @@ export default function ProjectCard({ project, number }) {
           </div>
         ))}
       </dl>
-      <a className="project-card__link" href={href} aria-label={`View ${name} case study`}>
-        View Case Study
-        <svg viewBox="0 0 16 12" aria-hidden="true">
-          <path d="M1 6h14M10 1l5 5-5 5" />
-        </svg>
-      </a>
     </article>
   )
 }

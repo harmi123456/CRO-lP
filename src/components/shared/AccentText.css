@@ -1,6 +1,7 @@
 .accent {
   position: relative;
   color: var(--color-green);
+  white-space: nowrap;
 }
 
 .accent svg {

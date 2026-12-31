@@ -1,7 +1,6 @@
 import useInView from '../../hooks/useInView.js'
 import AccentText from '../shared/AccentText.jsx'
 import CornerShape from '../shared/CornerShape.jsx'
-import CtaButton from '../shared/CtaButton.jsx'
 import SectionBadge from '../shared/SectionBadge.jsx'
 import { HorizontalWave, VerticalWave } from './ProcessWave.jsx'
 import { steps } from './steps.jsx'
@@ -43,8 +42,6 @@ export default function HowItWorks() {
           ))}
         </ol>
       </div>
-
-      <CtaButton className="process__cta" />
     </section>
   )
 }

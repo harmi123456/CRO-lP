@@ -1,5 +1,7 @@
 import useMediaQuery from '../../hooks/useMediaQuery.js'
-import Logo from './Logo.jsx'
+import AccentText from '../shared/AccentText.jsx'
+import CtaButton from '../shared/CtaButton.jsx'
+import SectionBadge from '../shared/SectionBadge.jsx'
 import ShowcaseCarousel from './ShowcaseCarousel.jsx'
 import ShowcaseColumns from './ShowcaseColumns.jsx'
 import './Hero.css'
@@ -19,30 +21,19 @@ export default function Hero() {
 
       <div className="hero__inner">
         <div className="hero__content">
-          <Logo />
-          <p className="hero__badge">Shopify Development &amp; CRO</p>
+          <SectionBadge>Shopify Development &amp; CRO</SectionBadge>
           <h1 className="hero__title" id="hero-title">
             Built to Convert.
             <br />
             Designed to Grow.
             <br />
             Made for{' '}
-            <em className="hero__accent">
-              Shopify.
-              <svg viewBox="0 0 172 10" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M2 8C50 1 115 1 170 5" />
-              </svg>
-            </em>
+            <AccentText>Shopify.</AccentText>
           </h1>
           <p className="hero__description">
             High-performing Shopify experiences that turn more visitors into customers.
           </p>
-          <a className="hero__cta" href="#book-a-call">
-            Book a Strategy Call
-            <svg viewBox="0 0 24 18" aria-hidden="true">
-              <path d="M1 9h22M15 1.5 23 9l-8 7.5" />
-            </svg>
-          </a>
+          <CtaButton className="hero__cta" />
         </div>
 
         {isStacked ? <ShowcaseCarousel /> : <ShowcaseColumns />}

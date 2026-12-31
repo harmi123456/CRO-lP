@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import useInView from '../../hooks/useInView.js'
 import useMediaQuery from '../../hooks/useMediaQuery.js'
+import AccentText from '../shared/AccentText.jsx'
 import { cards } from './cards.js'
 import WeekCard from './WeekCard.jsx'
 import './FourWeeks.css'
@@ -33,7 +34,7 @@ export default function FourWeeks() {
             <span className="four-weeks__path">
               <span>to</span>
             </span>{' '}
-            <span className="four-weeks__finish">Week 4</span>
+            <AccentText>Week 4</AccentText>
           </h2>
         </header>
 

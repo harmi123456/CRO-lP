@@ -6,7 +6,7 @@
   --marquee-fade: clamp(2.5rem, 12vw, 12rem);
   --marquee-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  background: #fefaf6;
+  background: var(--color-bg);
   color: var(--marquee-ink);
   font-family: var(--font-base);
 }
@@ -14,7 +14,7 @@
 .service-marquee__inner {
   max-width: var(--page-width);
   margin-inline: auto;
-  padding: var(--section-space) var(--page-gutter) 0;
+  padding: var(--section-space) var(--page-gutter);
 }
 
 .service-marquee__bar {

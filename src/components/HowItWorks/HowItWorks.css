@@ -1,6 +1,5 @@
 .process {
   --accent-line-width: 94%;
-  --cta-radius: 999px;
 
   position: relative;
   isolation: isolate;
@@ -35,7 +34,7 @@
 .process__stage {
   position: relative;
   max-width: 1500px;
-  margin: clamp(3rem, 4.4vw, 4.75rem) auto clamp(1.25rem, 1.8vw, 2rem);
+  margin: clamp(3rem, 4.4vw, 4.75rem) auto 0;
   container-type: inline-size;
 }
 
@@ -162,10 +161,6 @@
   padding-bottom: var(--text-gap);
 }
 
-.process__cta {
-  margin-top: clamp(2.5rem, 4.4vw, 4.75rem);
-}
-
 @media (max-width: 1023px) {
   .process__intro {
     max-width: 24em;
@@ -174,7 +169,7 @@
   /* The vertical wave's viewBox is 100 wide (1cqi per unit) and 136 tall (--v per unit). */
   .process__stage {
     max-width: 34rem;
-    margin-block: 3rem 1.25rem;
+    margin-block: 3rem 0;
   }
 
   .process__wave--horizontal {
@@ -237,15 +232,11 @@
     margin-top: 0.2em;
     line-height: 1.25;
   }
-
-  .process__cta {
-    margin-top: 1.5rem;
-  }
 }
 
 @media (max-width: 749px) {
   .process__stage {
-    margin-block: 1.75rem 1rem;
+    margin-block: 1.75rem 0;
   }
 
   .process__line {
@@ -256,10 +247,6 @@
 
   .process__dot {
     stroke-width: 8;
-  }
-
-  .process__cta {
-    margin-top: 1rem;
   }
 }
 
