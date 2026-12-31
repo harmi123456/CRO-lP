@@ -34,7 +34,7 @@
 .process__stage {
   position: relative;
   max-width: 1500px;
-  margin: clamp(3rem, 4.4vw, 4.75rem) auto 0;
+  margin: 20px auto 0;
   container-type: inline-size;
 }
 
@@ -159,6 +159,12 @@
   order: -1;
   height: calc(240 * var(--u) - var(--size) / 2);
   padding-bottom: var(--text-gap);
+}
+
+@media (min-width: 1024px) {
+  .process {
+    padding-bottom: 120px;
+  }
 }
 
 @media (max-width: 1023px) {

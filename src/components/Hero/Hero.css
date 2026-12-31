@@ -77,6 +77,17 @@
   display: none;
 }
 
+/* The left corner shape turned around. It sits above the column panels but behind the phones. */
+.hero__blob--top {
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  width: 21vw;
+  height: 10vw;
+  transform: rotate(180deg);
+}
+
 /* Phone card, shared by the columns and the carousel */
 
 .phone {
@@ -196,8 +207,13 @@
 }
 
 @media (max-width: 1023px) {
+  /* Runs up behind the header, cancelling the space main leaves for it, so the corner shape reaches the top. */
   .hero {
+    --header-space: 3.5rem;
     --phone-width: 17.5rem;
+
+    margin-top: calc(var(--header-space) * -1);
+    padding-top: var(--header-space);
   }
 
   .hero__inner {
@@ -223,15 +239,27 @@
     width: 28vw;
     height: 7vw;
   }
+
+  .hero__blob--top {
+    z-index: -1;
+    width: 40vw;
+    height: 19vw;
+  }
 }
 
 @media (max-width: 749px) {
   .hero {
+    --header-space: 4.25rem;
     --phone-width: min(42vw, 17.5rem);
   }
 
   .hero__inner {
     padding-block: 1.75rem 1.25rem;
+  }
+
+  .hero__blob--top {
+    width: 64vw;
+    height: 32vw;
   }
 
   .hero__title {
