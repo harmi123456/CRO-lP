@@ -1,0 +1,429 @@
+.audit {
+  --badge-margin-inline: 0;
+  --cta-radius: 999px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--section-space) var(--page-gutter);
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-base);
+}
+
+.audit__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
+  gap: 5vw;
+  align-items: center;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+/* Content */
+
+.audit__title {
+  margin: var(--heading-gap) 0 0;
+  font-size: var(--section-title-size);
+  word-spacing: var(--title-word-gap);
+  font-weight: 700;
+  letter-spacing: var(--title-tracking);
+  line-height: var(--title-leading);
+}
+
+.audit__description {
+  max-width: 32em;
+  margin: var(--heading-gap) 0 0;
+  color: #5b616b;
+  font-size: var(--content-size);
+  font-weight: 400;
+  line-height: var(--content-leading);
+}
+
+.audit__benefits {
+  display: flex;
+  gap: clamp(0.875rem, 2.1vw, 2.25rem);
+  margin: clamp(2rem, 3.4vw, 3.625rem) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.8125rem, 1.05vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+
+.audit__benefits li {
+  position: relative;
+}
+
+.audit__benefits li + li {
+  padding-left: clamp(0.875rem, 2.1vw, 2.25rem);
+}
+
+.audit__benefits li + li::before {
+  position: absolute;
+  top: 24%;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: #dcebc6;
+  content: '';
+}
+
+.audit__benefits svg {
+  display: block;
+  width: clamp(2.75rem, 3.7vw, 4.0625rem);
+  margin-bottom: clamp(0.625rem, 0.9vw, 1rem);
+  padding: 0.7em;
+  border-radius: 27%;
+  background: #eaf5d9;
+}
+
+.audit__benefits svg,
+.audit-field__control svg {
+  fill: none;
+  stroke: var(--color-green);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.audit .is-solid {
+  fill: var(--color-green);
+  stroke-width: 1;
+}
+
+/* Card and form */
+
+.audit__card {
+  position: relative;
+  padding: clamp(1.5rem, 2.6vw, 2.875rem) clamp(1.25rem, 2.2vw, 2.375rem) clamp(1.5rem, 2.2vw, 2.375rem);
+  border: 2px solid #dcebc8;
+  border-radius: clamp(1.75rem, 2.5vw, 2.75rem);
+  background: #fff;
+  box-shadow: 0 1.25rem 3rem rgb(87 134 0 / 11%);
+}
+
+.audit__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 2.375rem) clamp(1rem, 1.7vw, 1.875rem);
+}
+
+.audit-field {
+  align-self: end;
+  min-width: 0;
+}
+
+.audit-field--message,
+.audit__submit,
+.audit__status {
+  grid-column: 1 / -1;
+}
+
+.audit-field label {
+  display: block;
+  margin: 0 0 0.6em 0.5em;
+  font-size: clamp(0.875rem, 1.2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.audit-field__required {
+  color: #c81e1e;
+}
+
+.audit-field__control {
+  position: relative;
+}
+
+.audit-field__control svg {
+  position: absolute;
+  top: clamp(0.8125rem, 0.85vw, 0.9375rem);
+  left: clamp(0.875rem, 1.25vw, 1.375rem);
+  width: clamp(1.25rem, 1.6vw, 1.75rem);
+  pointer-events: none;
+}
+
+.audit-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  height: clamp(2.875rem, 3.3vw, 3.625rem);
+  padding: 0 0.875rem 0 clamp(2.75rem, 4vw, 4.375rem);
+  border: 2px solid #e2e4e7;
+  border-radius: 0.9375rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1rem, 1.1vw, 1.1875rem);
+  text-overflow: ellipsis;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.audit-field textarea {
+  height: clamp(6.5rem, 6.7vw, 7.375rem);
+  min-height: 5rem;
+  padding-block: 0.75rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.audit-field ::placeholder {
+  color: #686e78;
+  font-size: clamp(0.875rem, 1.1vw, 1.1875rem);
+  opacity: 1;
+}
+
+.audit-field :is(input, textarea):hover {
+  border-color: #c5d9a3;
+}
+
+.audit-field :is(input, textarea):focus {
+  border-color: var(--color-green);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(87 134 0 / 16%);
+}
+
+.audit__submit {
+  justify-content: center;
+  width: 100%;
+  padding-inline: 1em;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.audit__submit[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.audit__submit svg {
+  transition: transform 0.25s ease;
+}
+
+.audit__submit:hover svg {
+  transform: translateX(0.25em);
+}
+
+.audit__status {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.audit__status:empty {
+  display: none;
+}
+
+.audit__status--sent {
+  color: var(--color-green-dark);
+}
+
+.audit__status--error {
+  color: #b91c1c;
+}
+
+/* Decorative arcs, pinned to the section corners */
+
+.audit__arcs {
+  position: absolute;
+  z-index: -1;
+  overflow: visible;
+  fill: none;
+  stroke: #d3e6b8;
+  stroke-width: 1.75;
+}
+
+.audit__arc-inner {
+  stroke: #bcd896;
+}
+
+.audit__arcs--left {
+  bottom: 0;
+  left: 0;
+  width: 19.4vw;
+}
+
+.audit__arcs--left .audit__arc-inner {
+  fill: rgb(239 245 219 / 35%);
+}
+
+.audit__arcs--right {
+  top: 0;
+  right: 0;
+  width: 16.5vw;
+}
+
+@media (max-width: 1023px) {
+  .audit {
+    --badge-margin-inline: auto;
+  }
+
+  .audit__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .audit__content {
+    text-align: center;
+  }
+
+  .audit__description {
+    max-width: 28em;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+
+  .audit__benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    font-size: 1rem;
+  }
+
+  .audit__benefits li + li {
+    padding-left: 0;
+  }
+
+  .audit__benefits svg {
+    width: 3.25rem;
+    margin-inline: auto;
+  }
+
+  .audit__card {
+    padding: 2rem 1.75rem 1.75rem;
+  }
+
+  .audit__form {
+    gap: 1.25rem 1rem;
+  }
+
+  .audit-field label {
+    font-size: 1.0625rem;
+  }
+
+  .audit__arcs--left {
+    width: 38vw;
+  }
+
+  /* No card sits under the corner here, so the arcs are flipped to close against the top edge. */
+  .audit__arcs--right {
+    width: 27vw;
+    transform: scaleY(-1);
+  }
+}
+
+@media (max-width: 749px) {
+  .audit__inner {
+    gap: 1.75rem;
+  }
+
+  .audit__benefits {
+    margin-top: 1.25rem;
+    font-size: clamp(0.75rem, 3.2vw, 1rem);
+    letter-spacing: -0.02em;
+  }
+
+  .audit__benefits svg {
+    width: 2.625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .audit__card {
+    padding: 1.25rem 0.875rem 1rem;
+    border-radius: 1.5rem;
+  }
+
+  .audit__form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .audit-field label {
+    margin-left: 0.25em;
+    font-size: clamp(0.8125rem, 3.4vw, 1.0625rem);
+  }
+
+  .audit-field__control svg {
+    left: 0.625rem;
+    width: 1.125rem;
+    top: 0.875rem;
+  }
+
+  .audit-field :is(input, textarea) {
+    padding-right: 0.5rem;
+    padding-left: 2.125rem;
+    border-radius: 0.75rem;
+  }
+
+  .audit-field ::placeholder {
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Entrance: content rises in order, the arcs draw, then the card and its fields follow. */
+@media (prefers-reduced-motion: no-preference) {
+  .audit__content:not(.is-visible) > *,
+  .audit__card-wrap:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  .audit__content.is-visible > :not(svg),
+  .audit__benefits li,
+  .audit__card,
+  .audit__form > * {
+    --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .audit__content.is-visible > :not(svg) {
+    animation: audit-rise 0.7s var(--ease-out-soft) var(--delay, 0s) backwards;
+  }
+
+  .audit__content > .audit__title {
+    --delay: 0.1s;
+  }
+
+  .audit__content > .audit__description {
+    --delay: 0.2s;
+  }
+
+  .audit__content > .audit__benefits {
+    --delay: 0.3s;
+  }
+
+  .audit__content.is-visible .audit__benefits li {
+    animation: audit-rise 0.6s var(--ease-out-soft) calc(0.4s + var(--order) * 0.12s) backwards;
+  }
+
+  .is-visible .audit__card {
+    animation: audit-rise 0.8s var(--ease-out-soft) 0.15s backwards;
+  }
+
+  .is-visible .audit__form > * {
+    animation: audit-rise 0.55s var(--ease-out-soft) calc(0.35s + var(--order, 5) * 0.08s) backwards;
+  }
+
+  .is-visible .audit__arcs > * {
+    stroke-dasharray: 1;
+    animation: audit-draw 2.2s ease-in-out backwards;
+  }
+}
+
+@keyframes audit-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes audit-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

@@ -19,7 +19,7 @@ export default function FaqChat() {
     <section
       ref={sectionRef}
       className={`faq-chat${inView ? ' faq-chat--visible' : ''}`}
-      id="faq-chat"
+      id="faq"
       aria-labelledby="faq-chat-title"
     >
       <div className="faq-chat__inner">

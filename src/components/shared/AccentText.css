@@ -1,0 +1,17 @@
+.accent {
+  position: relative;
+  color: var(--color-green);
+}
+
+.accent svg {
+  position: absolute;
+  right: 0.05em;
+  bottom: -0.16em;
+  width: var(--accent-line-width, 68%);
+  height: 0.14em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}

@@ -1,0 +1,35 @@
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.slider-dots__dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.slider-dots__dot::before {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  background: #d5e0b4;
+  content: '';
+  transition: background-color 0.3s ease;
+}
+
+.slider-dots__dot[aria-current]::before {
+  background: var(--color-green);
+}
+
+.slider-dots__dot:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}

@@ -9,13 +9,13 @@
   overflow: hidden;
   background: var(--portfolio-bg);
   color: var(--portfolio-ink);
-  font-family: 'Figtree', system-ui, sans-serif;
+  font-family: var(--font-base);
 }
 
 .portfolio__inner {
-  max-width: 1711px;
+  max-width: var(--page-width);
   margin-inline: auto;
-  padding: clamp(3rem, 4.5vw, 6rem) min(4.4vw, 4.75rem);
+  padding: var(--section-space) var(--page-gutter);
 }
 
 .portfolio__header {
@@ -35,11 +35,12 @@
 
 .portfolio__title {
   margin: 0;
-  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  font-size: var(--section-title-size);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: var(--title-tracking);
+  line-height: var(--title-leading);
   white-space: nowrap;
+  word-spacing: var(--title-word-gap);
 }
 
 .portfolio__counter {
@@ -124,10 +125,10 @@
 
 .project-card__title {
   margin: clamp(1rem, 1.6vw, 1.75rem) 0 0;
-  font-size: clamp(1.625rem, 2.6vw, 2.75rem);
-  font-weight: 600;
+  font-size: var(--card-title-size);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .project-card__tags {
@@ -170,8 +171,8 @@
 .project-card__description {
   margin: clamp(1.125rem, 1.6vw, 1.75rem) 0;
   color: rgb(255 255 255 / 94%);
-  font-size: clamp(0.9375rem, 1.2vw, 1.25rem);
-  line-height: 1.5;
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
 }
 
 .project-card__stats {
@@ -218,8 +219,8 @@
   border-radius: 0.625rem;
   background: var(--portfolio-panel);
   color: var(--portfolio-ink);
-  font-size: clamp(0.9375rem, 1.15vw, 1.1875rem);
-  font-weight: 500;
+  font-size: var(--content-size);
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   transition: background-color 0.25s ease;
@@ -454,25 +455,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .portfolio__title {
-    font-size: clamp(2rem, 5.5vw, 2.75rem);
-  }
-
-  .project-card__title {
-    font-size: 2rem;
-  }
-
   .project-card__description {
     max-width: 38em;
-    font-size: 1.0625rem;
   }
 }
 
 @media (max-width: 749px) {
-  .portfolio__inner {
-    padding: 3rem 1.25rem;
-  }
-
   .portfolio__heading {
     justify-content: space-between;
     width: 100%;
@@ -485,14 +473,6 @@
   .portfolio__filter {
     padding-block: 0.7em;
     font-size: 0.8125rem;
-  }
-
-  .project-card__title {
-    font-size: 1.75rem;
-  }
-
-  .project-card__description {
-    font-size: 1rem;
   }
 
   .project-showcase {

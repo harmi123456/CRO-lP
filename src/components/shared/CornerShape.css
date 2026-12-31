@@ -1,0 +1,38 @@
+/* The path is drawn for the bottom-left corner and flipped for the others. */
+.corner-shape {
+  position: absolute;
+  z-index: -1;
+  width: 21vw;
+  height: 10vw;
+  fill: var(--color-tint);
+}
+
+.corner-shape--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.corner-shape--bottom-right {
+  right: 0;
+  bottom: 0;
+  transform: scaleX(-1);
+}
+
+.corner-shape--top-left {
+  top: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.corner-shape--top-right {
+  top: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 1023px) {
+  .corner-shape {
+    width: 32vw;
+    height: 11vw;
+  }
+}

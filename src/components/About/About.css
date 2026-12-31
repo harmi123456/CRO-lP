@@ -11,7 +11,7 @@
   overflow: clip;
   background: var(--about-bg);
   color: var(--about-ink);
-  font-family: 'Figtree', system-ui, sans-serif;
+  font-family: var(--font-base);
 }
 
 .about::after {
@@ -33,9 +33,9 @@
   align-items: center;
   transform: translateY(calc(var(--sticky-shift, 0px) * var(--active-index) * -1));
   transition: transform 0.6s var(--about-ease);
-  max-width: 1711px;
+  max-width: var(--page-width);
   margin-inline: auto;
-  padding: clamp(1.5rem, 2vw, 2.5rem) min(4.4vw, 4.75rem) clamp(3rem, 4.5vw, 6rem);
+  padding: var(--section-space) var(--page-gutter);
 }
 
 .about__badge {
@@ -44,18 +44,20 @@
   padding: 0.5em 1em;
   border-radius: 999px;
   background: var(--about-tint);
-  font-size: clamp(0.875rem, 1.05vw, 1.125rem);
-  font-weight: 500;
+  font-size: var(--badge-size);
+  font-weight: 700;
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .about__title {
-  margin: clamp(0.875rem, 1.2vw, 1.5rem) 0 0;
-  font-size: clamp(2.125rem, 3.4vw, 3.75rem);
+  margin: var(--heading-gap) 0 0;
+  font-size: var(--section-title-size);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: var(--title-tracking);
+  line-height: var(--title-leading);
   text-wrap: balance;
+  word-spacing: var(--title-word-gap);
 }
 
 .about__title em {
@@ -64,10 +66,10 @@
 
 .about__intro {
   max-width: 34em;
-  margin: clamp(0.75rem, 1.1vw, 1.25rem) 0 0;
+  margin: var(--heading-gap) 0 0;
   color: var(--about-muted);
-  font-size: clamp(1rem, 1.2vw, 1.3125rem);
-  line-height: 1.5;
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
 }
 
 .about__link {
@@ -78,7 +80,7 @@
   padding-block: 0.375rem;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
   color: var(--about-green-dark);
-  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-size: var(--content-size);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -136,10 +138,10 @@
 
 .goal__heading {
   margin: 0;
-  font-size: clamp(1.1875rem, 1.6vw, 1.75rem);
-  font-weight: 600;
+  font-size: var(--card-title-size);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .goal__button {
@@ -217,8 +219,8 @@
   min-height: 0;
   margin: 0;
   color: var(--about-muted);
-  font-size: clamp(1rem, 1.15vw, 1.1875rem);
-  line-height: 1.5;
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
 }
 
 .goal__description::after {
@@ -313,9 +315,9 @@
 
 .store-demo__callout p {
   margin: 0;
-  font-size: clamp(1rem, 1.25vw, 1.3125rem);
+  font-size: var(--content-size);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: var(--content-leading);
   animation: about-rise 0.5s var(--about-ease) 0.15s backwards;
 }
 
@@ -378,14 +380,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .about__title {
-    font-size: clamp(2.125rem, 6vw, 3rem);
-  }
-
-  .goal__heading {
-    font-size: 1.3125rem;
-  }
-
   .store-demo__group {
     --phone-width: 15rem;
     --callout-gap: 3.5rem;
@@ -396,7 +390,6 @@
 @media (max-width: 749px) {
   .about__inner {
     gap: 1.75rem;
-    padding: 1rem 1.25rem 3rem;
   }
 
   .store-demo {

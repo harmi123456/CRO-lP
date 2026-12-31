@@ -1,0 +1,90 @@
+/* Site-wide type scale, spacing and colors. Every section sizes itself from these. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../../assets/fonts/plus-jakarta-sans-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #fefaf6;
+  --color-ink: #1a1a1a;
+  --color-muted: #45464a;
+  --color-green: #578600;
+  --color-green-dark: #466c00;
+  --color-tint: #eff5db;
+
+  /* Type: h1, h2, h3, then body text for every description. */
+  --font-base: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --hero-title-size: clamp(2.125rem, 3.5vw, 3.75rem);
+  --section-title-size: clamp(1.9375rem, 3vw, 3.25rem);
+  --card-title-size: clamp(1.1875rem, 1.5vw, 1.5625rem);
+  --content-size: clamp(0.9375rem, 1.15vw, 1.1875rem);
+  --button-size: clamp(1rem, 1.3vw, 1.375rem);
+  --badge-size: clamp(0.875rem, 1vw, 1rem);
+  --title-leading: 1.15;
+  --title-tracking: -0.03em;
+  --title-word-gap: 0.06em;
+  --content-leading: 1.5;
+
+  /* Layout: the page width is the content container plus a gutter on each side. */
+  --container-width: 97.4375rem;
+  --page-gutter: min(4.4vw, 4.75rem);
+  --page-width: calc(var(--container-width) + var(--page-gutter) * 2);
+  --section-space: clamp(3rem, 4.5vw, 5rem);
+  --heading-gap: clamp(0.875rem, 1.2vw, 1.25rem);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --hero-title-size: 3.5rem;
+    --section-title-size: 2.75rem;
+    --card-title-size: 1.375rem;
+    --content-size: 1.125rem;
+    --button-size: 1.1875rem;
+    --badge-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 749px) {
+  :root {
+    --hero-title-size: clamp(1.75rem, 8.6vw, 3.5rem);
+    --section-title-size: clamp(1.5rem, 7.5vw, 2.75rem);
+    --card-title-size: clamp(1.125rem, 5vw, 1.375rem);
+    --content-size: clamp(0.875rem, 4vw, 1.125rem);
+    --button-size: clamp(0.9375rem, 4vw, 1.1875rem);
+    --badge-size: clamp(0.75rem, 3.5vw, 0.9375rem);
+    --page-gutter: 1.25rem;
+    --section-space: 2.5rem;
+  }
+}
+
+body {
+  font-family: var(--font-base);
+}
+
+/* The padding keeps section headings clear of the sticky header after a jump. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A section takes focus only after a link jumps to it, so it needs no visible ring. */
+main > section:focus {
+  outline: none;
+}

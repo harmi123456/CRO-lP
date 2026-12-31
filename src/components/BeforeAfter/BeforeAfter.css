@@ -9,13 +9,13 @@
   overflow: hidden;
   background: var(--compare-bg);
   color: var(--compare-ink);
-  font-family: 'Figtree', system-ui, sans-serif;
+  font-family: var(--font-base);
 }
 
 .before-after__inner {
-  max-width: 1711px;
+  max-width: var(--page-width);
   margin-inline: auto;
-  padding: clamp(1.5rem, 2vw, 2.5rem) min(4.4vw, 4.75rem) clamp(3rem, 4.5vw, 6rem);
+  padding: var(--section-space) var(--page-gutter);
 }
 
 .before-after__header {
@@ -28,17 +28,18 @@
 
 .before-after__title {
   margin: 0;
-  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  font-size: var(--section-title-size);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: var(--title-tracking);
+  line-height: var(--title-leading);
+  word-spacing: var(--title-word-gap);
 }
 
 .before-after__intro {
-  margin: 0.5rem 0 0;
+  margin: var(--heading-gap) 0 0;
   color: var(--compare-muted);
-  font-size: clamp(1rem, 1.2vw, 1.3125rem);
-  line-height: 1.5;
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
 }
 
 .before-after__filters {
@@ -220,10 +221,10 @@
 
 .improvement__title {
   margin: 0;
-  font-size: clamp(1.1875rem, 1.5vw, 1.625rem);
-  font-weight: 600;
+  font-size: var(--card-title-size);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .improvement__states {
@@ -235,8 +236,8 @@
   grid-area: 1 / 1;
   margin: 0;
   color: var(--compare-muted);
-  font-size: clamp(1rem, 1.15vw, 1.1875rem);
-  line-height: 1.45;
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
   text-wrap: balance;
   transition:
     opacity 0.35s ease,
@@ -323,10 +324,6 @@
 }
 
 @media (max-width: 749px) {
-  .before-after__inner {
-    padding: 1rem 1.25rem 3rem;
-  }
-
   .comparison__handle {
     --handle-size: 2.5rem;
   }

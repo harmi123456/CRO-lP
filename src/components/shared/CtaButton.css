@@ -1,0 +1,33 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  padding: 0.76em 1.9em 0.76em 1.75em;
+  border-radius: var(--cta-radius, 0.9em);
+  background: var(--color-green);
+  color: #fff;
+  font-size: var(--button-size);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.cta:hover {
+  background: var(--color-green-dark);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.cta svg {
+  width: 0.95em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

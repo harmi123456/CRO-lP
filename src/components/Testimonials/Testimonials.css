@@ -1,0 +1,278 @@
+.testimonials {
+  --per-view: 3;
+  --gap: clamp(1rem, 1.65vw, 1.8rem);
+  --accent-line-width: 84%;
+
+  overflow: hidden;
+  padding: var(--section-space) var(--page-gutter);
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-base);
+}
+
+.testimonials__header {
+  text-align: center;
+}
+
+.testimonials__title {
+  margin: var(--heading-gap) 0 0;
+  font-size: var(--section-title-size);
+  font-weight: 700;
+  letter-spacing: var(--title-tracking);
+  line-height: var(--title-leading);
+  word-spacing: var(--title-word-gap);
+}
+
+.testimonials__intro {
+  margin: var(--heading-gap) auto 0;
+  color: var(--color-muted);
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
+  text-wrap: balance;
+}
+
+/* Slider */
+
+.testimonials__slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(0.875rem, 1.3vw, 1.375rem);
+  max-width: var(--container-width);
+  margin: clamp(2rem, 3vw, 3.25rem) auto 0;
+}
+
+/* The padding leaves room for the card shadows; the margins cancel it out in the layout. */
+.testimonials__viewport {
+  overflow: hidden;
+  margin: -1rem -0.5rem -3rem;
+  padding: 1rem 0.5rem 3rem;
+  touch-action: pan-y;
+}
+
+.testimonials__track {
+  display: flex;
+  gap: var(--gap);
+  transform: translate3d(calc((100% + var(--gap)) / var(--per-view) * var(--index) * -1), 0, 0);
+  will-change: transform;
+}
+
+.testimonials__track.is-animating {
+  transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+
+.testimonials .slider-dots {
+  grid-column: 1 / -1;
+  margin-top: clamp(1.75rem, 3vw, 3.25rem);
+}
+
+/* Card */
+
+.testimonial {
+  display: flex;
+  flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(1.25rem, 2.1vw, 2.25rem) clamp(1.25rem, 2.5vw, 2.75rem) clamp(1.125rem, 1.6vw, 1.75rem);
+  border: 1.5px solid #d5e8bd;
+  border-radius: clamp(1.5rem, 2.2vw, 2.375rem);
+  background: #fff;
+  box-shadow: 0 1.25rem 1.5rem -1rem rgb(87 134 0 / 20%);
+  user-select: none;
+}
+
+.testimonial__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.testimonial__stars {
+  display: flex;
+  gap: 0.2em;
+  font-size: clamp(1.125rem, 1.6vw, 1.75rem);
+}
+
+.testimonial__stars svg {
+  width: 1em;
+  fill: #ffa40d;
+  stroke: #ffa40d;
+  stroke-linejoin: round;
+}
+
+.testimonial__mark {
+  width: clamp(2.25rem, 3.3vw, 3.5rem);
+  fill: var(--color-green);
+  transform: rotate(180deg);
+}
+
+.testimonial blockquote {
+  flex: 1;
+  margin: clamp(0.75rem, 1.3vw, 1.375rem) 0 clamp(1.25rem, 1.9vw, 2rem);
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
+}
+
+.testimonial figcaption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-top: clamp(0.75rem, 1vw, 1.125rem);
+  border-top: 1.5px solid #e2e4e7;
+  font-size: var(--content-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.testimonial figcaption span {
+  padding-block: 0.6em;
+  border-right: 2px solid #c4dd9f;
+}
+
+/* The logo files share one canvas with empty space above and below, which this crops away. */
+.testimonial figcaption img {
+  width: clamp(5.5rem, 7vw, 7.5rem);
+  height: auto;
+  aspect-ratio: 466 / 244;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: 50% 41.5%;
+}
+
+/* Arrows: a green disc grows from the centre while the icon nudges in its direction. */
+
+.slider-arrow {
+  --nudge: 3px;
+  --disc: var(--color-green);
+
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  overflow: hidden;
+  place-items: center;
+  width: clamp(2.75rem, 3vw, 3.25rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--color-green);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-green);
+  cursor: pointer;
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.slider-arrow--prev {
+  --nudge: -3px;
+}
+
+
+.slider-arrow::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--disc);
+  content: '';
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.slider-arrow svg {
+  width: 45%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.slider-arrow:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .slider-arrow:hover {
+    border-color: var(--disc);
+    box-shadow: 0 0.5rem 1.25rem rgb(87 134 0 / 28%);
+    color: #fff;
+    transform: scale(1.08);
+  }
+
+  .slider-arrow:hover::before {
+    transform: scale(1);
+  }
+
+  .slider-arrow:hover svg {
+    transform: translateX(var(--nudge));
+  }
+}
+
+.slider-arrow:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 1023px) {
+  .testimonials {
+    --per-view: 2;
+  }
+
+  .testimonial {
+    padding: 1.5rem 1.5rem 1.125rem;
+  }
+
+  .testimonial__stars {
+    font-size: 1.25rem;
+  }
+
+}
+
+@media (max-width: 749px) {
+  .testimonials {
+    --per-view: 1;
+  }
+
+  .testimonials__slider {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.75rem;
+  }
+
+  .slider-arrow {
+    display: none;
+  }
+
+  .testimonial {
+    padding: 1.25rem 1.25rem 0.875rem;
+  }
+
+  .testimonial figcaption img {
+    width: 6rem;
+  }
+}
+
+/* Entrance */
+@media (prefers-reduced-motion: no-preference) {
+  .testimonials:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  .testimonials.is-visible > * {
+    animation: testimonials-rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .testimonials.is-visible > .testimonials__slider {
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes testimonials-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

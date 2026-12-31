@@ -1,0 +1,340 @@
+.process {
+  --accent-line-width: 94%;
+  --cta-radius: 999px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--section-space) var(--page-gutter);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-base);
+  text-align: center;
+}
+
+.process__title {
+  margin: var(--heading-gap) 0 0;
+  font-size: var(--section-title-size);
+  word-spacing: var(--title-word-gap);
+  font-weight: 700;
+  letter-spacing: var(--title-tracking);
+  line-height: var(--title-leading);
+}
+
+.process__intro {
+  max-width: 30em;
+  text-wrap: balance;
+  margin: var(--heading-gap) auto 0;
+  color: var(--color-muted);
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
+}
+
+/* Desktop: one unit is 1/1500 of the stage width, matching the wave's viewBox. */
+
+.process__stage {
+  position: relative;
+  max-width: 1500px;
+  margin: clamp(3rem, 4.4vw, 4.75rem) auto clamp(1.25rem, 1.8vw, 2rem);
+  container-type: inline-size;
+}
+
+.process__wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.process__wave--vertical {
+  display: none;
+}
+
+.process__line,
+.process__dot {
+  fill: none;
+  stroke: var(--color-green);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.process__line {
+  --dash: 6px;
+
+  stroke-width: 1.75;
+  stroke-dasharray: var(--dash) var(--dash);
+}
+
+.process__dot {
+  stroke-width: 10;
+}
+
+.process__steps {
+  --u: calc(100cqi / 1500);
+  --size: 80px;
+  --text-gap: clamp(1rem, 2vw, 1.875rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.process__icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fffdfa;
+  box-shadow:
+    0 calc(var(--size) * 0.12) calc(var(--size) * 0.28) rgb(87 134 0 / 20%),
+    0 0 calc(var(--size) * 0.08) rgb(87 134 0 / 6%);
+}
+
+.process__icon svg {
+  width: 44%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-green);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.process__number {
+  position: absolute;
+  top: -10%;
+  left: -11%;
+  display: grid;
+  place-items: center;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-green);
+  color: #fff;
+  font-size: calc(var(--size) * 0.165);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.process__text h3 {
+  margin: 0;
+  font-size: var(--card-title-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.process__text p {
+  margin: 0.35em 0 0;
+  color: var(--color-muted);
+  font-size: var(--content-size);
+  line-height: var(--content-leading);
+  white-space: pre-line;
+}
+
+.process__step:nth-child(odd) .process__icon {
+  margin-top: calc(116 * var(--u) - var(--size) / 2);
+}
+
+.process__step:nth-child(odd) .process__text {
+  margin-top: var(--text-gap);
+}
+
+.process__step:nth-child(even) .process__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  order: -1;
+  height: calc(240 * var(--u) - var(--size) / 2);
+  padding-bottom: var(--text-gap);
+}
+
+.process__cta {
+  margin-top: clamp(2.5rem, 4.4vw, 4.75rem);
+}
+
+@media (max-width: 1023px) {
+  .process__intro {
+    max-width: 24em;
+  }
+
+  /* The vertical wave's viewBox is 100 wide (1cqi per unit) and 136 tall (--v per unit). */
+  .process__stage {
+    max-width: 34rem;
+    margin-block: 3rem 1.25rem;
+  }
+
+  .process__wave--horizontal {
+    display: none;
+  }
+
+  .process__wave--vertical {
+    display: block;
+    height: 100%;
+  }
+
+  .process__steps {
+    --size: clamp(2.75rem, 15cqi, 4.5rem);
+    --v: clamp(0.185rem, 0.84cqi, 0.245rem);
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: calc(30 * var(--v));
+    row-gap: calc(7 * var(--v));
+    padding-block: calc(7.5 * var(--v));
+  }
+
+  .process__step,
+  .process__step:nth-child(even) {
+    flex-direction: row;
+    gap: calc(11.5cqi - var(--size) / 2);
+  }
+
+  .process__step:nth-child(odd) {
+    padding-left: calc(13.5cqi - var(--size) / 2);
+  }
+
+  .process__step:nth-child(even) {
+    padding-right: calc(13.5cqi - var(--size) / 2);
+  }
+
+  .process__step:nth-child(n) .process__icon {
+    margin-top: 0;
+  }
+
+  .process__step:nth-child(n) .process__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+    margin-top: 0;
+    padding-block: 0.625rem;
+    padding-left: 5cqi;
+    border-radius: 999px;
+    background: rgb(239 245 219 / 55%);
+    text-align: left;
+  }
+
+  .process__step:nth-child(even) .process__text {
+    padding-left: clamp(0.625rem, 16cqi - 1.8rem, 8cqi);
+  }
+
+  .process__text p {
+    margin-top: 0.2em;
+    line-height: 1.25;
+  }
+
+  .process__cta {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 749px) {
+  .process__stage {
+    margin-block: 1.75rem 1rem;
+  }
+
+  .process__line {
+    --dash: 5px;
+
+    stroke-width: 1.5;
+  }
+
+  .process__dot {
+    stroke-width: 8;
+  }
+
+  .process__cta {
+    margin-top: 1rem;
+  }
+}
+
+/* Entrance: the wave draws itself and each step appears as the line reaches it. */
+@media (prefers-reduced-motion: no-preference) {
+  .process__stage:not(.is-visible) :is(.process__wave, .process__icon, .process__text) {
+    opacity: 0;
+  }
+
+  .is-visible .process__wave--horizontal {
+    animation: process-draw-across 1.9s linear backwards;
+  }
+
+  .is-visible .process__wave--vertical {
+    animation: process-draw-down 1.9s linear backwards;
+  }
+
+  .is-visible .process__glow {
+    animation: process-fade 0.9s ease-out 0.7s backwards;
+  }
+
+  .is-visible .process__line {
+    animation: process-flow 1.2s linear infinite;
+  }
+
+  .is-visible .process__icon {
+    animation: process-pop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--step) * 0.42s) backwards;
+  }
+
+  .is-visible .process__text {
+    animation: process-rise 0.6s ease-out calc(var(--step) * 0.42s + 0.15s) backwards;
+  }
+}
+
+@keyframes process-draw-across {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+
+@keyframes process-draw-down {
+  from {
+    clip-path: inset(-10% -10% 100% -10%);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+
+/* Moves by one dash and one gap, so the loop has no visible seam. */
+@keyframes process-flow {
+  to {
+    stroke-dashoffset: calc(var(--dash) * -2);
+  }
+}
+
+@keyframes process-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes process-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes process-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

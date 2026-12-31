@@ -17,7 +17,7 @@ export default function FourWeeks() {
     <section
       ref={sectionRef}
       className={`four-weeks${inView ? ' four-weeks--visible' : ''}`}
-      id="four-weeks"
+      id="progress"
       aria-labelledby="four-weeks-title"
     >
       <div className="four-weeks__inner">

@@ -8,13 +8,13 @@
 
   background: #fefaf6;
   color: var(--marquee-ink);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--font-base);
 }
 
 .service-marquee__inner {
-  max-width: 1711px;
+  max-width: var(--page-width);
   margin-inline: auto;
-  padding: clamp(2rem, 3vw, 3.5rem) min(4.4vw, 4.75rem) 0;
+  padding: var(--section-space) var(--page-gutter) 0;
 }
 
 .service-marquee__bar {
@@ -152,12 +152,6 @@
 @media (max-width: 1023px) {
   .service-marquee__track {
     animation-duration: 66s;
-  }
-}
-
-@media (max-width: 749px) {
-  .service-marquee__inner {
-    padding: 2rem 1.25rem 1rem;
   }
 }
 
