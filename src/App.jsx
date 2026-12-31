@@ -15,7 +15,7 @@ export default function App() {
       <Portfolio />
       <About />
       <BeforeAfter />
-      <Roadmap />
+      {/* <Roadmap /> */}
       <FourWeeks />
       <FaqChat />
     </main>

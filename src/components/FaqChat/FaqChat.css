@@ -238,6 +238,56 @@
   animation-play-state: running;
 }
 
+/* The header follows the panel, one line at a time. */
+.faq-chat__header > * {
+  animation: faq-chat-rise 0.6s var(--chat-ease) 0.15s backwards paused;
+}
+
+.faq-chat__header > :nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.faq-chat__header > :nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+.faq-chat--visible .faq-chat__header > * {
+  animation-play-state: running;
+}
+
+/* Messages arrive in order, each growing out of its own tail. */
+.conversation__heading {
+  transform-origin: 0 100%;
+  animation: faq-chat-message 0.55s var(--chat-ease) calc(var(--order) * 0.12s) backwards paused;
+}
+
+.conversation:first-child .conversation__reply {
+  transform-origin: 100% 100%;
+  animation: faq-chat-message 0.55s var(--chat-ease) 0.45s backwards paused;
+}
+
+.conversation:first-child .conversation__reply + .conversation__reply {
+  animation-delay: 0.8s;
+}
+
+.faq-chat__thread--visible :is(.conversation__heading, .conversation:first-child .conversation__reply) {
+  animation-play-state: running;
+}
+
+/* Here the first reply starts open, so the other questions wait for it. */
+@media (min-width: 640px) {
+  .conversation:not(:first-child) .conversation__heading {
+    animation-delay: calc(1s + var(--order) * 0.12s);
+  }
+}
+
+@keyframes faq-chat-message {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.85);
+  }
+}
+
 @keyframes faq-chat-rise {
   from {
     opacity: 0;

@@ -1,10 +1,10 @@
-export default function Conversation({ conversation, isOpen, onToggle }) {
+export default function Conversation({ conversation, order, isOpen, onToggle }) {
   const { id, question, replies } = conversation
   const questionId = `faq-chat-question-${id}`
   const repliesId = `faq-chat-replies-${id}`
 
   return (
-    <li className={`conversation${isOpen ? ' conversation--open' : ''}`}>
+    <li className={`conversation${isOpen ? ' conversation--open' : ''}`} style={{ '--order': order }}>
       <h3 className="conversation__heading">
         <button
           className="conversation__question"

@@ -8,6 +8,8 @@ import './FaqChat.css'
 export default function FaqChat() {
   const [selectedId, setSelectedId] = useState()
   const [sectionRef, inView] = useInView()
+  // Starts the messages separately, once the conversation itself is on screen.
+  const [threadRef, threadInView] = useInView(0.25)
   const isMobile = useMediaQuery('(max-width: 639px)')
   // Until a visitor chooses, wider screens show the first reply and mobile starts closed.
   const defaultId = isMobile ? null : conversations[0].id
@@ -30,11 +32,12 @@ export default function FaqChat() {
             <p className="faq-chat__intro">Choose a question to see our reply.</p>
           </header>
 
-          <ul className="faq-chat__thread">
-            {conversations.map((conversation) => (
+          <ul ref={threadRef} className={`faq-chat__thread${threadInView ? ' faq-chat__thread--visible' : ''}`}>
+            {conversations.map((conversation, index) => (
               <Conversation
                 key={conversation.id}
                 conversation={conversation}
+                order={index}
                 isOpen={conversation.id === openId}
                 onToggle={() => setSelectedId(conversation.id === openId ? null : conversation.id)}
               />
