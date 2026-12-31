@@ -124,6 +124,10 @@ main {
 }
 
 @media (hover: hover) {
+  .header__toggle:hover {
+    background: #e0edbc;
+  }
+
   .header__links a:hover {
     color: var(--color-green);
   }
@@ -139,11 +143,8 @@ main {
 }
 
 .header .header__cta {
-  --cta-radius: 999px;
-
   flex-shrink: 0;
-  gap: 0.7em;
-  padding: 0.8em 1.5em;
+  padding: 0.8em 1.1em 0.8em 1.25em;
   font-size: clamp(0.9375rem, 1.1vw, 1.125rem);
 }
 
@@ -189,6 +190,13 @@ main {
     background: var(--color-tint);
     color: var(--color-green-dark);
     cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      scale 0.2s var(--ease-out);
+  }
+
+  .header__toggle:active {
+    scale: 0.92;
   }
 
   .header__toggle span {
@@ -274,7 +282,8 @@ main {
     transition:
       opacity 0.25s ease,
       transform 0.25s ease,
-      background-color 0.2s ease;
+      background-color 0.2s ease,
+      scale 0.2s ease;
   }
 
   .is-open .header__links li,
@@ -284,7 +293,8 @@ main {
     transition:
       opacity 0.4s ease calc(var(--order, 5) * 45ms + 80ms),
       transform 0.4s var(--ease-out) calc(var(--order, 5) * 45ms + 80ms),
-      background-color 0.2s ease;
+      background-color 0.2s ease,
+      scale 0.2s ease;
   }
 }
 

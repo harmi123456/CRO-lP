@@ -1,3 +1,5 @@
+import ArrowSwap from '../shared/ArrowSwap.jsx'
+
 export default function WeekCard({ card, isOpen, opensOnHover, onOpen }) {
   const { id, label, title, tasks, milestone, lastDay, image } = card
   const detailsId = `four-weeks-${id}`
@@ -7,6 +9,16 @@ export default function WeekCard({ card, isOpen, opensOnHover, onOpen }) {
       className={`week-card${isOpen ? ' week-card--open' : ''}`}
       onPointerEnter={opensOnHover ? onOpen : undefined}
     >
+      {/* Covers the card, so a click anywhere except the arrow link opens it. */}
+      <button
+        className="week-card__toggle"
+        type="button"
+        aria-label={`Show ${label}: ${title}`}
+        aria-expanded={isOpen}
+        aria-controls={detailsId}
+        onClick={onOpen}
+      />
+
       <div className="week-card__copy">
         <p className="week-card__label">{label}</p>
         <h3 className="week-card__title">{title}</h3>
@@ -29,23 +41,16 @@ export default function WeekCard({ card, isOpen, opensOnHover, onOpen }) {
           <p className="week-card__milestone">
             <strong>Day {lastDay}</strong> {milestone}
           </p>
-          <button
-            className="week-card__toggle"
-            type="button"
-            aria-label={`Show ${label}: ${title}`}
-            aria-expanded={isOpen}
-            aria-controls={detailsId}
-            onClick={onOpen}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </button>
+          <a className="week-card__link" href="#free-audit" aria-label="Get a Free Audit">
+            <ArrowSwap path="M5 12h14M13 6l6 6-6 6" />
+          </a>
         </div>
       </div>
 
       <div className="week-card__media">
-        <img src={image.src} alt={image.alt} loading="lazy" />
+        <div className="week-card__phone">
+          <img src={image.src} alt={image.alt} width="480" height="1027" loading="lazy" />
+        </div>
       </div>
     </li>
   )

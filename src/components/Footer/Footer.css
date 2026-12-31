@@ -17,17 +17,6 @@
   border-top: 1px solid rgb(87 134 0 / 35%);
 }
 
-/* Thick accent at the start of the divider. */
-.footer__inner::before {
-  position: absolute;
-  top: -2.5px;
-  left: 0;
-  width: clamp(4rem, 5vw, 6.25rem);
-  height: 4px;
-  background: var(--color-green);
-  content: '';
-}
-
 .footer p {
   margin: 0;
   font-size: 12px;
@@ -47,13 +36,21 @@
   place-items: center;
   width: 32px;
   aspect-ratio: 1;
-  border-radius: 28%;
+  border-radius: 50%;
+  outline: 0 solid transparent;
+  outline-offset: 0;
   background: rgb(239 245 219 / 70%);
   color: var(--color-ink);
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
+    background-color var(--button-speed) ease,
+    color var(--button-speed) ease,
+    outline 0.2s ease,
+    outline-offset 0.2s ease,
+    scale 0.2s var(--button-ease);
+}
+
+.footer__socials a:active {
+  scale: 0.92;
 }
 
 .footer__socials a:focus-visible {
@@ -70,7 +67,6 @@
   .footer__socials a:hover {
     background: var(--color-green);
     color: #fff;
-    transform: translateY(-3px);
   }
 }
 
@@ -78,10 +74,6 @@
   .footer__inner {
     flex-direction: column-reverse;
     text-align: center;
-  }
-
-  .footer__inner::before {
-    left: calc(50% - 2rem);
   }
 }
 

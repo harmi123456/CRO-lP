@@ -29,6 +29,12 @@
   background: var(--color-green);
 }
 
+@media (hover: hover) {
+  .slider-dots__dot:not([aria-current]):hover::before {
+    background: #a9c46a;
+  }
+}
+
 .slider-dots__dot:focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;

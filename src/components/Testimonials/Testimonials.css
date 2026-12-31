@@ -139,82 +139,45 @@
   object-position: 50% 41.5%;
 }
 
-/* Arrows: a green disc grows from the centre while the icon nudges in its direction. */
+/* Arrows: the icon swaps in its own direction while the circle fills with green. */
 
 .slider-arrow {
-  --nudge: 3px;
-  --disc: var(--color-green);
-
-  position: relative;
-  display: grid;
-  isolation: isolate;
-  overflow: hidden;
-  place-items: center;
   width: clamp(2.75rem, 3vw, 3.25rem);
   aspect-ratio: 1;
   padding: 0;
   border: 1.5px solid var(--color-green);
   border-radius: 50%;
+  outline: 0 solid transparent;
+  outline-offset: 0;
   background: #fff;
   color: var(--color-green);
   cursor: pointer;
   transition:
-    color 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease,
-    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.slider-arrow--prev {
-  --nudge: -3px;
-}
-
-
-.slider-arrow::before {
-  position: absolute;
-  z-index: -1;
-  inset: -1.5px;
-  border-radius: 50%;
-  background: var(--disc);
-  content: '';
-  transform: scale(0);
-  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.slider-arrow svg {
-  width: 45%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    background-color var(--button-speed) ease,
+    color var(--button-speed) ease,
+    outline 0.2s ease,
+    outline-offset 0.2s ease,
+    scale 0.2s var(--button-ease);
 }
 
 .slider-arrow:focus-visible {
+  --swap: 1;
+
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
 }
 
 @media (hover: hover) {
   .slider-arrow:hover {
-    border-color: var(--disc);
-    box-shadow: 0 0.5rem 1.25rem rgb(87 134 0 / 28%);
+    --swap: 1;
+
+    background: var(--color-green);
     color: #fff;
-    transform: scale(1.08);
-  }
-
-  .slider-arrow:hover::before {
-    transform: scale(1);
-  }
-
-  .slider-arrow:hover svg {
-    transform: translateX(var(--nudge));
   }
 }
 
 .slider-arrow:active {
-  transform: scale(0.95);
+  scale: 0.94;
 }
 
 @media (max-width: 1023px) {

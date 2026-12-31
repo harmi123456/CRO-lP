@@ -1,0 +1,43 @@
+.arrow-swap {
+  --travel: 2.5rem;
+
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.arrow-swap--reverse {
+  --travel: -2.5rem;
+}
+
+.arrow-swap svg {
+  grid-area: 1 / 1;
+  width: 45%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity var(--button-speed) var(--button-ease),
+    transform var(--button-speed) var(--button-ease);
+}
+
+.arrow-swap__leave {
+  opacity: calc(1 - var(--swap, 0));
+  transform: translateX(calc(var(--travel) * var(--swap, 0)));
+}
+
+.arrow-swap__enter {
+  opacity: var(--swap, 0);
+  transform: translateX(calc(var(--travel) * (var(--swap, 0) - 1)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-swap svg {
+    transition: none;
+  }
+}

@@ -1,6 +1,5 @@
 .audit {
   --badge-margin-inline: 0;
-  --cta-radius: 999px;
 
   position: relative;
   isolation: isolate;
@@ -91,6 +90,36 @@
 .audit .is-solid {
   fill: var(--color-green);
   stroke-width: 1;
+}
+
+/* Icons sit beside their text once the column is wide enough for three in a row. */
+@media (min-width: 1280px) {
+  .audit__benefits {
+    gap: clamp(0.75rem, 1.2vw, 1.375rem);
+  }
+
+  .audit__benefits li {
+    display: flex;
+    flex: none;
+    gap: clamp(0.5rem, 0.7vw, 0.75rem);
+    align-items: center;
+  }
+
+  .audit__benefits li + li {
+    padding-left: clamp(0.75rem, 1.2vw, 1.375rem);
+  }
+
+  .audit__benefits li + li::before {
+    top: 10%;
+    bottom: 10%;
+  }
+
+  .audit__benefits svg {
+    flex: none;
+    width: clamp(2.125rem, 2.7vw, 3rem);
+    margin-bottom: 0;
+    padding: 0.5em;
+  }
 }
 
 /* Card and form */
@@ -187,26 +216,26 @@
   box-shadow: 0 0 0 4px rgb(87 134 0 / 16%);
 }
 
+/* Browsers force their own background on autofilled fields, so an inset shadow paints over it. */
+.audit-field :is(input, textarea):autofill {
+  box-shadow: inset 0 0 0 100vmax #fff;
+  transition: border-color 0.2s ease;
+  -webkit-text-fill-color: var(--color-ink);
+}
+
+.audit-field :is(input, textarea):autofill:focus {
+  box-shadow:
+    inset 0 0 0 100vmax #fff,
+    0 0 0 4px rgb(87 134 0 / 16%);
+}
+
 .audit__submit {
-  justify-content: center;
   width: 100%;
-  padding-inline: 1em;
-  border: 0;
-  font-family: inherit;
-  cursor: pointer;
 }
 
 .audit__submit[aria-disabled='true'] {
   cursor: progress;
   opacity: 0.75;
-}
-
-.audit__submit svg {
-  transition: transform 0.25s ease;
-}
-
-.audit__submit:hover svg {
-  transform: translateX(0.25em);
 }
 
 .audit__status {

@@ -58,29 +58,7 @@
 }
 
 .about__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
   margin-top: clamp(1.125rem, 1.5vw, 1.75rem);
-  padding-block: 0.375rem;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
-  color: var(--about-green-dark);
-  font-size: var(--content-size);
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-size 0.35s var(--about-ease);
-}
-
-.about__link svg {
-  width: 0.85em;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.35s var(--about-ease);
 }
 
 .about :is(a, button):focus-visible {
@@ -345,14 +323,6 @@
 @media (hover: hover) {
   .goal__button:hover {
     color: var(--about-ink);
-  }
-
-  .about__link:hover {
-    background-size: 0 2px;
-  }
-
-  .about__link:hover svg {
-    transform: translateX(0.3rem);
   }
 
   .store-demo:hover .store-demo__phone {

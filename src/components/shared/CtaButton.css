@@ -1,33 +1,109 @@
+/* Hover and keyboard focus set --swap to 1: the arrow leaves on the right, its twin enters
+   on the left and the label slides over to make room. The button itself never changes size. */
 .cta {
+  --arrow-size: 0.8em;
+  --arrow-gap: 0.5em;
+
   display: inline-flex;
   align-items: center;
-  gap: 1.1em;
-  padding: 0.76em 1.9em 0.76em 1.75em;
-  border-radius: var(--cta-radius, 0.9em);
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.76em 1.1em 0.76em 1.25em;
+  border: 0;
+  border-radius: 999px;
+  outline: 0 solid transparent;
+  outline-offset: 0;
   background: var(--color-green);
   color: #fff;
+  font-family: inherit;
   font-size: var(--button-size);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--button-speed) ease,
+    outline 0.2s ease,
+    outline-offset 0.2s ease,
+    scale 0.2s var(--button-ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.cta:hover {
-  background: var(--color-green-dark);
+.cta__inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--arrow-gap);
+}
+
+.cta__label {
+  transform: translateX(calc((var(--arrow-size) + var(--arrow-gap)) * var(--swap, 0)));
+  transition: transform var(--button-speed) var(--button-ease);
+}
+
+.cta__arrow {
+  flex: none;
+  width: var(--arrow-size);
+  height: calc(var(--arrow-size) * 0.75);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity var(--button-speed) var(--button-ease),
+    transform var(--button-speed) var(--button-ease);
+}
+
+.cta__arrow--leave {
+  opacity: calc(1 - var(--swap, 0));
+  transform: translateX(calc(1.7em * var(--swap, 0)));
+}
+
+.cta__arrow--enter {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  margin-block: auto;
+  opacity: var(--swap, 0);
+  transform: translateX(calc(1.7em * (var(--swap, 0) - 1)));
+}
+
+.cta--link {
+  overflow: visible;
+  padding: 0.375rem 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--color-green-dark);
+  font-size: var(--content-size);
 }
 
 .cta:focus-visible {
+  --swap: 1;
+
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
 }
 
-.cta svg {
-  width: 0.95em;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+@media (hover: hover) {
+  .cta:hover {
+    --swap: 1;
+  }
+
+  .cta:not(.cta--link):hover {
+    background: var(--color-green-dark);
+  }
+}
+
+.cta:active {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta * {
+    transition: none;
+  }
 }

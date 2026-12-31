@@ -281,69 +281,87 @@
   font-weight: 700;
 }
 
+/* The whole card opens on click; the arrow link sits above this layer. */
 .week-card__toggle {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--fw-ink);
-  cursor: pointer;
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
-}
-
-/* The whole card is the click target. */
-.week-card__toggle::after {
   position: absolute;
   z-index: 1;
   inset: 0;
+  padding: 0;
+  border: 0;
   border-radius: var(--fw-radius);
-  content: '';
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .week-card__toggle:focus-visible {
-  outline: none;
-}
-
-.week-card__toggle:focus-visible::after {
   outline: 3px solid var(--fw-ink);
   outline-offset: -3px;
 }
 
-.week-card__toggle svg {
-  width: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.week-card__link {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  outline: 0 solid transparent;
+  outline-offset: 0;
+  background: #fff;
+  color: var(--fw-ink);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    outline 0.2s ease,
+    outline-offset 0.2s ease,
+    scale 0.2s var(--button-ease);
+}
+
+.week-card__link:focus-visible {
+  --swap: 1;
+
+  outline: 3px solid var(--fw-ink);
+  outline-offset: 3px;
+}
+
+.week-card__link:active {
+  scale: 0.92;
+}
+
+.week-card__link .arrow-swap {
   transform: rotate(-45deg);
   transition: transform 0.4s var(--fw-ease);
 }
 
-.week-card--open .week-card__toggle {
+@media (hover: hover) {
+  .week-card:hover {
+    --swap: 1;
+  }
+
+  .week-card .week-card__link:hover {
+    background: var(--fw-green-dark);
+    color: #fff;
+  }
+}
+
+.week-card--open .week-card__link {
   background: var(--fw-green);
   color: #fff;
 }
 
-.week-card--open .week-card__toggle svg {
+.week-card--open .week-card__link .arrow-swap {
   transform: none;
 }
 
 .week-card__media {
-  container-type: inline-size;
+  container-type: size;
   position: relative;
+  display: grid;
   flex: none;
+  place-items: center;
   width: var(--fw-media);
   margin-block: var(--fw-pad);
-  overflow: hidden;
-  border-radius: calc(var(--fw-radius) * 0.75);
   visibility: hidden;
   opacity: 0;
   transition:
@@ -357,21 +375,30 @@
   transition: opacity 0.35s ease;
 }
 
-.week-card__media img {
-  position: absolute;
-  /* Crops the phone status bar and the dark corners at both ends. */
-  top: -12.5cqw;
-  left: 0;
-  width: 100%;
-  height: calc(100% + 22.5cqw);
-  object-fit: cover;
-  object-position: top;
-  transform: scale(1.08);
+/* The phone is 2.076 times as tall as it is wide, so this is the largest one that fits with its outline. */
+.week-card__phone {
+  --phone-width: min(100cqw - 4px, (100cqh - 4px) / 2.076);
+
+  width: var(--phone-width);
+  padding: calc(var(--phone-width) * 0.028);
+  border-radius: calc(var(--phone-width) * 0.17);
+  background: #0b0b0c;
+  box-shadow:
+    0 0 0 2px #b9b6b3,
+    0 0.5rem 1.25rem rgb(40 25 20 / 16%);
+  transform: scale(0.94);
   transition: transform 0.9s var(--fw-ease);
 }
 
-.week-card--open .week-card__media img {
+.week-card--open .week-card__phone {
   transform: none;
+}
+
+.week-card__phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--phone-width) * 0.142);
 }
 
 .four-weeks__header,
@@ -495,7 +522,7 @@
     margin-right: 0.25em;
   }
 
-  .week-card__toggle {
+  .week-card__link {
     width: 3rem;
     height: 3rem;
   }
@@ -573,7 +600,7 @@
   }
 
   .week-card--open .week-card__media {
-    height: clamp(14rem, 62vw, 22rem);
+    height: 24rem;
     margin-bottom: var(--fw-pad);
     transition:
       height 0.5s var(--fw-ease),

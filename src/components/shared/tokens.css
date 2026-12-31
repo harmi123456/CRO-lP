@@ -38,6 +38,10 @@
   --title-word-gap: 0.06em;
   --content-leading: 1.5;
 
+  /* Buttons: every button shares this timing. */
+  --button-speed: 0.4s;
+  --button-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
   /* Layout: the page width is the content container plus a gutter on each side. */
   --container-width: 97.4375rem;
   --page-gutter: min(4.4vw, 4.75rem);

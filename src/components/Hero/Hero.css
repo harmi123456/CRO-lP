@@ -206,6 +206,12 @@
   background: var(--hero-green);
 }
 
+@media (hover: hover) {
+  .carousel__dot:not([aria-current]):hover::before {
+    background: #a9c46a;
+  }
+}
+
 @media (max-width: 1023px) {
   /* Runs up behind the header, cancelling the space main leaves for it, so the corner shape reaches the top. */
   .hero {

@@ -1,6 +1,7 @@
 import useInView from '../../hooks/useInView.js'
 import useStickySteps from '../../hooks/useStickySteps.js'
 import AccentText from '../shared/AccentText.jsx'
+import CtaButton from '../shared/CtaButton.jsx'
 import SectionBadge from '../shared/SectionBadge.jsx'
 import GoalList from './GoalList.jsx'
 import StoreDemo from './StoreDemo.jsx'
@@ -30,12 +31,7 @@ export default function About() {
               shoppers back, then design and build the fix.
             </p>
             <GoalList ref={listRef} activeIndex={activeIndex} onSelect={goToStep} />
-            <a className="about__link" href="#free-audit">
-              Get a Free Audit
-              <svg viewBox="0 0 16 12" aria-hidden="true">
-                <path d="M1 6h14M10 1l5 5-5 5" />
-              </svg>
-            </a>
+            <CtaButton className="about__link" variant="link" />
           </div>
 
           <StoreDemo activeIndex={activeIndex} />

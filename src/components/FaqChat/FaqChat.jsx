@@ -2,6 +2,7 @@ import { useState } from 'react'
 import useInView from '../../hooks/useInView.js'
 import useMediaQuery from '../../hooks/useMediaQuery.js'
 import AccentText from '../shared/AccentText.jsx'
+import SectionBadge from '../shared/SectionBadge.jsx'
 import Conversation from './Conversation.jsx'
 import { conversations } from './conversations.js'
 import './FaqChat.css'
@@ -26,7 +27,7 @@ export default function FaqChat() {
       <div className="faq-chat__inner">
         <div className="faq-chat__panel">
           <header className="faq-chat__header">
-            <p className="faq-chat__label">FAQ</p>
+            <SectionBadge>FAQ</SectionBadge>
             <h2 className="faq-chat__title" id="faq-chat-title">
               Good questions. <AccentText>Clear answers.</AccentText>
             </h2>
