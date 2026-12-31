@@ -1,0 +1,31 @@
+import {
+  Blocks,
+  ChartColumn,
+  CodeXml,
+  FlaskConical,
+  Gauge,
+  MousePointerClick,
+  Palette,
+  PanelsTopLeft,
+  SearchCheck,
+  ShoppingCart,
+  Smartphone,
+  Store,
+  TrendingUp,
+} from 'lucide-react'
+
+export const services = [
+  { name: 'Store Setup', Icon: Store },
+  { name: 'CRO Audits', Icon: SearchCheck },
+  { name: 'Performance', Icon: Gauge },
+  { name: 'Theme Development', Icon: CodeXml },
+  { name: 'UX Design', Icon: PanelsTopLeft },
+  { name: 'A/B Testing', Icon: FlaskConical },
+  { name: 'Branding', Icon: Palette },
+  { name: 'Checkout Optimization', Icon: ShoppingCart },
+  { name: 'App Integration', Icon: Blocks },
+  { name: 'Landing Pages', Icon: MousePointerClick },
+  { name: 'Conversion', Icon: TrendingUp },
+  { name: 'Mobile Optimization', Icon: Smartphone },
+  { name: 'Analytics & Tracking', Icon: ChartColumn },
+]

@@ -1,0 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fefaf6;
+}
+
+::selection {
+  background: #466c00;
+  color: #fff;
+}

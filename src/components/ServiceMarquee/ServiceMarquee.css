@@ -1,0 +1,197 @@
+.service-marquee {
+  --marquee-ink: #1a1a1a;
+  --marquee-green: #578600;
+  --marquee-green-dark: #466c00;
+  --marquee-tint: #eff5db;
+  --marquee-fade: clamp(2.5rem, 12vw, 12rem);
+  --marquee-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  background: #fefaf6;
+  color: var(--marquee-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.service-marquee__inner {
+  max-width: 1711px;
+  margin-inline: auto;
+  padding: clamp(2rem, 3vw, 3.5rem) min(4.4vw, 4.75rem) 0;
+}
+
+.service-marquee__bar {
+  --bar-pad: clamp(0.625rem, 1.2vw, 1.25rem);
+  --spark-room: 1.5rem;
+
+  /* Keeps the viewport's negative margins from pulling the section over the hero. */
+  display: flow-root;
+}
+
+/* Fades items at both ends. It is taller than the bar, so the spark can rise above the edge. */
+.service-marquee__viewport {
+  overflow: hidden;
+  margin-block: calc(var(--spark-room) * -1);
+  padding-block: calc(var(--bar-pad) + var(--spark-room));
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0.5rem,
+    #000 var(--marquee-fade) calc(100% - var(--marquee-fade)),
+    transparent calc(100% - 0.5rem)
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0.5rem,
+    #000 var(--marquee-fade) calc(100% - var(--marquee-fade)),
+    transparent calc(100% - 0.5rem)
+  );
+}
+
+.service-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: service-marquee-scroll 56s linear infinite;
+  will-change: transform;
+}
+
+/* The trailing gap belongs to each copy, so every copy is the same width and the loop has no seam. */
+.service-marquee__list {
+  display: flex;
+  flex: none;
+  gap: 0.75em;
+  margin: 0;
+  padding: 0 0.75em 0 0;
+  list-style: none;
+}
+
+.service {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.75em 0.4em 0.4em;
+  border: 2px solid transparent;
+  border-radius: 0.6em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  word-spacing: 0.08em;
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.service--active {
+  border-color: var(--marquee-green);
+  background: var(--marquee-tint);
+}
+
+.service__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0.4em;
+  background: var(--marquee-tint);
+  color: var(--marquee-green-dark);
+  transition: background-color 0.45s ease;
+}
+
+.service--active .service__icon {
+  background: #d5e6a6;
+}
+
+.service__icon svg {
+  width: 0.8em;
+  height: 0.8em;
+  stroke-width: 1.75;
+}
+
+.service__spark {
+  position: absolute;
+  bottom: calc(100% - 0.35em);
+  left: calc(100% - 0.3em);
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: var(--marquee-green);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.service__spark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s 0.25s;
+}
+
+.service--active .service__spark {
+  opacity: 1;
+}
+
+.service--active .service__spark path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.4s var(--marquee-ease) 0.2s;
+}
+
+@media (hover: hover) {
+  .service-marquee__track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes service-marquee-scroll {
+  to {
+    transform: translateX(calc(-100% / var(--copies)));
+  }
+}
+
+@media (max-width: 1023px) {
+  .service-marquee__track {
+    animation-duration: 66s;
+  }
+}
+
+@media (max-width: 749px) {
+  .service-marquee__inner {
+    padding: 2rem 1.25rem 1rem;
+  }
+}
+
+/* Without motion, every service is shown once in a static, centered bar. */
+@media (prefers-reduced-motion: reduce) {
+  .service-marquee__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .service-marquee__track {
+    justify-content: center;
+    width: auto;
+    animation: none;
+    will-change: auto;
+  }
+
+  .service-marquee__list {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    padding-inline: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
+  }
+
+  .service-marquee__list[aria-hidden] {
+    display: none;
+  }
+
+  .service,
+  .service__icon,
+  .service__spark,
+  .service__spark path {
+    transition: none !important;
+  }
+}

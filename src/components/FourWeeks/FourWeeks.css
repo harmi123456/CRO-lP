@@ -1,0 +1,612 @@
+.four-weeks {
+  --fw-ink: #1a1a1a;
+  --fw-muted: #55565a;
+  --fw-green: #578600;
+  --fw-green-dark: #466c00;
+  --fw-line: #e4ded6;
+  --fw-card: #e0edbc;
+  --fw-card-open: #fff;
+  --fw-gap: clamp(1rem, 1.2vw, 1.25rem);
+  --fw-pad: clamp(1.25rem, 1.6vw, 1.75rem);
+  --fw-radius: clamp(1.5rem, 2vw, 2.25rem);
+  --fw-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fw-speed: 0.6s;
+
+  overflow: hidden;
+  background: #fefaf6;
+  color: var(--fw-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.four-weeks__inner {
+  max-width: 1711px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 2.5vw, 3rem) min(4.4vw, 4.75rem) clamp(3rem, 4.5vw, 6rem);
+}
+
+.four-weeks__label {
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  width: fit-content;
+  margin: 0;
+  padding: 0.5em 1em 0.5em 0.875em;
+  border-radius: 999px;
+  background: #eff5db;
+  color: var(--fw-green-dark);
+  font-size: clamp(0.8125rem, 1vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.four-weeks__label svg {
+  width: 1.125em;
+  fill: none;
+  stroke: var(--fw-green);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Spans the cards below: Week 1 starts at the first card, Week 4 ends at the last. */
+.four-weeks__title {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: clamp(0.75rem, 1.2vw, 1.25rem) 0 0;
+  font-size: clamp(3rem, 6.4vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  white-space: nowrap;
+  word-spacing: 0.08em;
+}
+
+.four-weeks__finish {
+  padding-right: 0.03em;
+  color: var(--fw-green);
+}
+
+.four-weeks__path {
+  --fw-dot: 0.4375rem;
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  margin-top: 0.08em;
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
+  letter-spacing: -0.01em;
+}
+
+.four-weeks__path > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  background: var(--fw-card);
+  color: var(--fw-green-dark);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.four-weeks__path::before,
+.four-weeks__path::after {
+  flex: 1;
+  height: calc(var(--fw-dot) * 2);
+  background:
+    radial-gradient(circle closest-side, var(--fw-from) 92%, transparent) left / calc(var(--fw-dot) * 2) 100% no-repeat,
+    linear-gradient(to right, var(--fw-from), var(--fw-to)) center / 100% 2px no-repeat;
+  content: '';
+  animation: four-weeks-draw 0.7s var(--fw-ease) 0.35s backwards paused;
+}
+
+.four-weeks__path::before {
+  --fw-from: #1a1a1a;
+  --fw-to: #cbe093;
+}
+
+.four-weeks__path::after {
+  --fw-from: #cbe093;
+  --fw-to: var(--fw-green);
+
+  background-position: right, center;
+  background-image:
+    radial-gradient(circle closest-side, var(--fw-to) 92%, transparent),
+    linear-gradient(to right, var(--fw-from), var(--fw-to));
+  animation-delay: 0.85s;
+}
+
+.four-weeks__cards {
+  /* Text is sized from the final card widths, so it never reflows while cards resize. */
+  --fw-room: calc(100cqw - var(--fw-gap) * 3);
+  --fw-closed: calc(var(--fw-room) * 0.177);
+  --fw-open: calc(var(--fw-room) * 0.469);
+  --fw-closed-text: calc(var(--fw-closed) - var(--fw-pad) * 2);
+  --fw-details: calc((var(--fw-open) - var(--fw-pad) * 3) * 0.53);
+  --fw-media: calc((var(--fw-open) - var(--fw-pad) * 3) * 0.47);
+
+  display: flex;
+  gap: var(--fw-gap);
+  margin: clamp(1.75rem, 2.6vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.four-weeks__inner {
+  container-type: inline-size;
+}
+
+.week-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 0 0 auto;
+  overflow: hidden;
+  width: var(--fw-closed);
+  border-radius: var(--fw-radius);
+  background: var(--fw-card);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    width var(--fw-speed) var(--fw-ease),
+    background-color var(--fw-speed) ease,
+    box-shadow var(--fw-speed) ease;
+}
+
+.week-card--open {
+  width: var(--fw-open);
+  background: var(--fw-card-open);
+  box-shadow:
+    inset 0 0 0 1px var(--fw-line),
+    0 0.75rem 2rem rgb(60 45 30 / 6%);
+}
+
+.week-card::before,
+.week-card::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 38%);
+  content: '';
+  transition:
+    opacity 0.4s ease,
+    transform var(--fw-speed) var(--fw-ease);
+}
+
+.week-card::before {
+  bottom: -4rem;
+  left: -4rem;
+  width: 13rem;
+  height: 13rem;
+}
+
+.week-card::after {
+  bottom: 7rem;
+  left: 6.75rem;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.week-card--open::before,
+.week-card--open::after {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.week-card__copy {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: calc(var(--fw-details) + var(--fw-pad) * 2);
+  padding: var(--fw-pad);
+}
+
+.week-card__label {
+  margin: 0;
+  font-size: clamp(0.875rem, 1vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.week-card__title {
+  max-width: var(--fw-closed-text);
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.25rem, 1.55vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.week-card__details {
+  flex: 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s 0.25s;
+}
+
+.week-card--open .week-card__details {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.45s ease 0.2s;
+}
+
+.week-card__tasks {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem 0 1.5rem;
+  list-style: none;
+}
+
+.week-card__days {
+  margin: 0;
+  color: var(--fw-green-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.week-card__task-title {
+  margin: 0.125rem 0 0;
+  font-size: clamp(0.9375rem, 1.05vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.week-card__task-description {
+  margin: 0.125rem 0 0;
+  color: var(--fw-muted);
+  font-size: clamp(0.875rem, 0.95vw, 1rem);
+  line-height: 1.5;
+}
+
+.week-card__footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  max-width: var(--fw-closed-text);
+}
+
+.week-card__milestone {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: clamp(0.8125rem, 0.92vw, 0.9375rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.week-card__milestone strong {
+  display: block;
+  font-weight: 700;
+}
+
+.week-card__toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--fw-ink);
+  cursor: pointer;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* The whole card is the click target. */
+.week-card__toggle::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--fw-radius);
+  content: '';
+}
+
+.week-card__toggle:focus-visible {
+  outline: none;
+}
+
+.week-card__toggle:focus-visible::after {
+  outline: 3px solid var(--fw-ink);
+  outline-offset: -3px;
+}
+
+.week-card__toggle svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-45deg);
+  transition: transform 0.4s var(--fw-ease);
+}
+
+.week-card--open .week-card__toggle {
+  background: var(--fw-green);
+  color: #fff;
+}
+
+.week-card--open .week-card__toggle svg {
+  transform: none;
+}
+
+.week-card__media {
+  container-type: inline-size;
+  position: relative;
+  flex: none;
+  width: var(--fw-media);
+  margin-block: var(--fw-pad);
+  overflow: hidden;
+  border-radius: calc(var(--fw-radius) * 0.75);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s 0.35s;
+}
+
+.week-card--open .week-card__media {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.week-card__media img {
+  position: absolute;
+  /* Crops the phone status bar and the dark corners at both ends. */
+  top: -12.5cqw;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 22.5cqw);
+  object-fit: cover;
+  object-position: top;
+  transform: scale(1.08);
+  transition: transform 0.9s var(--fw-ease);
+}
+
+.week-card--open .week-card__media img {
+  transform: none;
+}
+
+.four-weeks__header,
+.week-card {
+  animation: four-weeks-rise 0.7s var(--fw-ease) backwards paused;
+}
+
+.week-card {
+  animation-delay: 0.12s;
+}
+
+.week-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.week-card:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.week-card:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.four-weeks--visible :is(.four-weeks__header, .week-card) {
+  animation-play-state: running;
+}
+
+.four-weeks--visible .four-weeks__path::before,
+.four-weeks--visible .four-weeks__path::after {
+  animation-play-state: running;
+}
+
+@keyframes four-weeks-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes four-weeks-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Tablet: stacked cards, with the image beside the open card's text. */
+@media (max-width: 1199px) {
+  .four-weeks {
+    --fw-pad: clamp(1.5rem, 3.2vw, 2rem);
+    --fw-radius: 2rem;
+  }
+
+  .four-weeks__cards {
+    --fw-media: 34cqw;
+
+    flex-direction: column;
+  }
+
+  .week-card,
+  .week-card--open {
+    width: 100%;
+  }
+
+  .week-card__copy {
+    width: 100%;
+  }
+
+  .week-card__title {
+    max-width: none;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+  }
+
+  .week-card__details {
+    display: grid;
+    grid-template-rows: 0fr;
+    max-width: calc(100% - var(--fw-media) - var(--fw-pad));
+    transition:
+      grid-template-rows 0.5s var(--fw-ease),
+      opacity 0.25s ease,
+      visibility 0s 0.5s;
+  }
+
+  .week-card--open .week-card__details {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.5s var(--fw-ease),
+      opacity 0.4s ease 0.1s;
+  }
+
+  .week-card__tasks {
+    overflow: hidden;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .week-card__tasks > :first-child {
+    padding-top: 1.25rem;
+  }
+
+  .week-card__task-description {
+    font-size: 1rem;
+  }
+
+  .week-card__footer {
+    align-items: center;
+    gap: 1rem;
+    max-width: none;
+    margin-top: 1.25rem;
+  }
+
+  .week-card__milestone {
+    font-size: 0.9375rem;
+    transition: flex-grow 0.5s var(--fw-ease);
+  }
+
+  .week-card--open .week-card__milestone {
+    flex-grow: 0;
+  }
+
+  .week-card__milestone strong {
+    display: inline;
+    margin-right: 0.25em;
+  }
+
+  .week-card__toggle {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .week-card__media {
+    position: absolute;
+    top: var(--fw-pad);
+    right: var(--fw-pad);
+    bottom: var(--fw-pad);
+    margin: 0;
+  }
+
+  .week-card--open .week-card__media {
+    transition: opacity 0.4s ease 0.15s;
+  }
+
+  .week-card::before {
+    bottom: -5.5rem;
+    left: -3.5rem;
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .week-card::after {
+    bottom: 2rem;
+    left: 5.75rem;
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+@media (max-width: 749px) {
+  .four-weeks__inner {
+    padding: 1rem 1.25rem 3rem;
+  }
+}
+
+/* Mobile: a compact one-line heading, and the image moves below the text. */
+@media (max-width: 639px) {
+  .four-weeks__title {
+    gap: 0.2em;
+    font-size: clamp(1.875rem, 9.8vw, 3.75rem);
+  }
+
+  .four-weeks__path {
+    --fw-dot: 0.1875rem;
+
+    gap: 0.25rem;
+    font-size: clamp(0.75rem, 3.4vw, 1rem);
+  }
+
+  .four-weeks__path > span {
+    width: 2.125em;
+    height: 2.125em;
+  }
+
+  .four-weeks {
+    --fw-pad: clamp(1.25rem, 6vw, 1.5rem);
+    --fw-radius: 1.75rem;
+  }
+
+  .week-card,
+  .week-card--open {
+    flex-direction: column;
+  }
+
+  .week-card__details {
+    max-width: none;
+  }
+
+  .week-card__task-description {
+    font-size: 0.9375rem;
+  }
+
+  .week-card__media {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: 0;
+    margin: 0 var(--fw-pad);
+    transition:
+      height 0.5s var(--fw-ease),
+      margin 0.5s var(--fw-ease),
+      opacity 0.35s ease,
+      visibility 0s 0.5s;
+  }
+
+  .week-card--open .week-card__media {
+    height: clamp(14rem, 62vw, 22rem);
+    margin-bottom: var(--fw-pad);
+    transition:
+      height 0.5s var(--fw-ease),
+      margin 0.5s var(--fw-ease),
+      opacity 0.35s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .four-weeks *,
+  .four-weeks *::before,
+  .four-weeks *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
